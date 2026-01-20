@@ -89,32 +89,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // Size selection logic
-const items = [...document.querySelectorAll('.size-item')];
+const items = document.querySelectorAll('.size-item');
 
-function enterForward() {
-  items.forEach((item, i) => {
-    item.classList.remove('exit');
-    setTimeout(() => item.classList.add('enter'), i * 450);
-  });
-}
+const ENTER_DURATION = 2600; // match your CSS transform transition
+const HOLD_DURATION  = 2000;
+const EXIT_DURATION  = 2000;
 
-function exitAll() {
+function runSizesAnimation() {
+  // ENTER
   items.forEach(item => {
-    item.classList.remove('enter');
-    item.classList.add('exit');
-  });
-}
-
-function enterReverse() {
-  [...items].reverse().forEach((item, i) => {
     item.classList.remove('exit');
-    setTimeout(() => item.classList.add('enter'), i * 450);
+    item.classList.add('enter');
   });
+
+  // HOLD → EXIT
+  setTimeout(() => {
+    items.forEach(item => {
+      item.classList.remove('enter');
+      item.classList.add('exit');
+    });
+  }, ENTER_DURATION + HOLD_DURATION);
+
+  // RESET
+  setTimeout(() => {
+    items.forEach(item => {
+      item.classList.remove('exit');
+    });
+  }, ENTER_DURATION + HOLD_DURATION + EXIT_DURATION);
 }
 
-/* timeline */
-enterForward();
+// run once immediately
+runSizesAnimation();
 
-setTimeout(exitAll, 2200);
-setTimeout(enterReverse, 3200);
+// loop forever
+setInterval(
+  runSizesAnimation,
+  ENTER_DURATION + HOLD_DURATION + EXIT_DURATION + 500
+);
+
+
+
+const navItems = document.querySelectorAll('.nav-item');
+
+navItems.forEach(item => {
+  item.addEventListener('click', () =>{
+    navItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active')
+  });
+});
+
 

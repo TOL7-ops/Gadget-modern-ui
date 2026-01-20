@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Lexend+Deca:wght@100..900&display=swap');
 
+
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Lexend+Deca:wght@100..900&family=Oxygen:wght@300;400;700&family=Ravi+Prakash&display=swap');
+
 *{
     margin: 0;
     padding: 0;
@@ -67,9 +70,28 @@ a{
 .header-container #nav-menu ul{
     display: flex;
     align-items: center;
-    gap: 2.5rem;
+    gap: 1.5rem;
     font-size: 22px;
     transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-item{
+  padding: 0.6rem 1.4rem;
+  border-radius: 4px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+}
+
+.nav-item:hover{
+  background-color: rgba(47, 111, 237, 0.1);
+}
+
+.nav-item.active{
+  background-color: #2f6fed;
+}
+
+.nav-item.active a{
+  color: #fff;
 }
 
 #nav-menu a:hover {
@@ -97,6 +119,18 @@ a{
 #logo{
     display: flex;
     align-items: center;
+    font-family: "Ravi Prakash", system-ui;
+}
+
+#logo img{
+    width: 67px;
+    height: 59px;
+    object-fit: contain;
+    margin-right: 0.5rem;
+}
+
+#logo h1{
+  margin-top: 1rem;
 }
 
 
@@ -163,12 +197,19 @@ a{
 
 
 .headphone img {
-margin-top: 3rem;
-    width: 100%;
-    height: 100%;
-  object-fit: contain;
+    margin-top: 4rem;
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
   z-index: -2;
   perspective: 1000px;
+}
+
+.h-bg img{
+  /* width: 1000px;
+  height: 170%;
+  object-fit: contain; */
+  /* margin-top: 10rem; */
 }
 
 /* the one currently visible */
@@ -495,6 +536,29 @@ margin-top: 3rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.service-icon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.icon-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.icon-fore {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px !important; /* control icon size */
+  height: 36px;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+
 
 .service img{
     width: 80px;
@@ -651,6 +715,19 @@ margin-top: 3rem;
   display: inline-block;
   background: #fff;
   color:  rgb(39, 108, 222);
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.shop-btn:hover {
+  background: #e0e0e0;
+}
+
+.shop-2-btn {
+  display: inline-block;
+  background: #fff;
+  color: rgba(26, 40, 22, 1);
   padding: 0.6rem 1.5rem;
   border-radius: 999px;
   font-weight: 600;
@@ -1167,7 +1244,12 @@ margin-top: 3rem;
   font-weight: 700;
   font-size: 1.2rem;
   margin-top: -0.9rem;
+  font-family: "Ravi Prakash", system-ui;
   
+}
+
+.footer-brand span{
+  margin-top: 1rem;
 }
 
 .footer-brand p {
@@ -1341,7 +1423,7 @@ margin-top: 3rem;
   }
 
   .hero-section{
-    height: 90vh;
+    height: 700px;
   }
 
   #nav-menu {
@@ -1582,6 +1664,11 @@ margin-top: 3rem;
     align-items: center;
   }
 
+  .service-icon{
+    width: auto;
+    height: auto;
+  }
+
   .recent-content p{
     font-size: 15px;
   }
@@ -1676,6 +1763,10 @@ margin-top: 3rem;
   .item--featured {
     flex: 1;
   }
+
+  .icon-fore{
+    width: 26px !important;
+  }
 }
 
 @media (min-width: 481px) and (max-width: 767px) {
@@ -1687,6 +1778,12 @@ margin-top: 3rem;
   .recent-content h2{
     font-size: 60px;
   }
+
+  .service-icon{
+    width: auto;
+    height: auto;
+  }
+
 
   .recent-content p{
     font-size: 20px;
@@ -1702,7 +1799,7 @@ margin-top: 3rem;
 
   .item-container{
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
     gap: 16px;
   }
 
@@ -1721,7 +1818,7 @@ margin-top: 3rem;
 
   /* HERO */
   .hero-headphone {
-    font-size: clamp(4rem, 8vw, 4rem);
+    /* font-size: clamp(4rem, 8vw, 4rem); */
   }
 
   .hero-section p {
@@ -1729,15 +1826,20 @@ margin-top: 3rem;
   }
 
   .headphone {
-    width: 300px;
-    height: 300px;
+    width: 350px;
+    height: 350px;
+  }
+
+  .models-track{
+    gap: 2rem;
   }
 
   /* SERVICES */
   .services-container {
     flex-direction: column;
     padding: 4rem 1rem;
-    width: 65%;
+    margin-right: -2rem;
+    width: 75%;
   }
 
   /* PRODUCT HERO */
@@ -1746,7 +1848,7 @@ margin-top: 3rem;
   }
 
   .product-title {
-    font-size: clamp(3rem, 12vw, 6rem);
+    font-size: clamp(rem, 12vw, 6rem);
   }
 
   .airpod {
@@ -1764,11 +1866,43 @@ margin-top: 3rem;
 
   /* MODELS */
   .models-track img {
-    height: 140px;
+    height: 110px;
+  }
+
+  .models-viewport{
+    height: 250px;
+  }
+
+  .models-viewport::before{
+    width: 40px;
+  }
+
+  .models-viewport::after{
+    width: 40px;
+  }
+
+  .footer-container{
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer-brand .brand{
+    justify-content: center;
+  }
+
+  .footer-subscribe{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .socials{
+    display: inline-flex;
   }
 
   .hero-image{
-    left: 20%;
+    left: 40%;
     top: 45%;
   }
 
@@ -1780,6 +1914,46 @@ margin-top: 3rem;
   .hero-btn{
     width: 60%;
   }
+
+  .discount .big{
+    font-size: 3.5rem;
+  }
+
+  .summer-left{
+    margin-left: -7.5rem;
+  }
+
+  .summer-2-left{
+    margin-left: -7.5rem;
+  }
+
+  .discount-2 .big{
+    font-size: 3.5rem;
+  }
+
+   .size-item[data-size="M"] img{
+    height: 88px;
+}
+
+.size-item[data-size="L"] img{
+    height: 108px;
+}
+
+.size-item[data-size="S"] img{
+    height: 68px;
+}
+
+.size-item[data-size="XS"] img{
+    height: 58px;
+}
+
+.size-hero img{
+  height: 180px;
+}
+
+.sizes-animated{
+  gap: 2rem;
+}
 }
 
 
@@ -1795,9 +1969,19 @@ margin-top: 3rem;
     font-size: 18px;
   }
 
+  .icon-fore{
+    width: 26px !important;
+  }
+
   .hamburger {
     display: none;
   }
+
+  .service-icon{
+    width: auto;
+    height: auto;
+  }
+
 
   /* HERO */
   .hero-section {
@@ -1925,7 +2109,7 @@ margin-top: 3rem;
   }
 
   .service img{
-    height: 40px;
+    /* height: 40px; */
     width: 40px;
   }
 
@@ -2032,7 +2216,7 @@ margin-top: 3rem;
     display: inline-flex;
   }
 }
-@media (min-width: 1281px) and (max-width: 2559px) {
+@media (min-width: 1281px) {
 
   .hero-content {
     margin-left: -6%;
@@ -2098,7 +2282,7 @@ margin-top: 3rem;
   }
 }
 
-@media (max-width: 967px) {
+@media (max-width: 1024px) {
 
   #header-cta {
     display: none;

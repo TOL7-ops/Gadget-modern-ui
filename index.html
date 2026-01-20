@@ -29,12 +29,12 @@
 
             <nav id="nav-menu">
   <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#shop">Shop</a></li>
-    <li><a href="#about">About Us</a></li>
-    <li><a href="#blog">Blog</a></li>
+    <li class="nav-item active"><a href="#home">Home</a></li>
+    <li class="nav-item"><a href="#shop">Shop</a></li>
+    <li class="nav-item"><a href="#about">About Us</a></li>
+    <li class="nav-item"><a href="#blog">Blog</a></li>
 
-    <li>
+    <li class="nav-item">
       <a id="" href="#contact">Contact Us</a>
     </li>
     
@@ -73,7 +73,7 @@
             <div class="hero-image">
   <div class="hero-circle"></div>
 
-  <div class="headphone active" data-color="#7A1C1C">
+  <div class="headphone active" data-color="rgba(216, 54, 65, 1)">
     <img src="./images/e37cbdd5ab432763c55f38c733ccadb38edacb3e.png">
   </div>
 
@@ -84,6 +84,24 @@
   <div class="headphone" data-color="rgba(146, 129, 210, 1)">
     <img src="./images/e37deb339be05e6e04e862ea0eb1d7c9670f86a9 (2).png" alt="">
   </div>
+
+  <!-- <div class="headphone h-bg" data-color="rgba(77, 55, 37, 1)">
+    <img src="./images/4c4f1f463f6d48205f6cd8050c52933335547a2c (1).png" alt="" class="headphone-bg">
+  </div>
+
+  <div class="headphone h-bg" data-color="rgba(168, 140, 126, 1)">
+    <img src="./images/3150747be57d02f6931a94a1c073cc4a4596c17c.png" alt="" class="headphone-bg">
+  </div>
+
+  <div class="headphone h-bg" data-color="rgba(128, 91, 73, 1)">
+    <img src="./images/8k-rendering-headphones-white-background_893571-22050 (1).png" alt="" class="headphone-bg">
+  </div>
+
+  <div class="headphone h-bg " data-color="rgba(188, 86, 63, 1)">
+    <img src="./images/b2a374be9a4f11feb8b7345738e3902d8a7213aa.png" alt="" class="headphone-bg">
+  </div> -->
+
+
 
   
 </div>
@@ -169,7 +187,7 @@
 
 <!-- item sectioon here -->
 
-<section class="services">
+<section class="services" id="about">
     <div  class="services-container">
         <div class="service">
             <img src="./images/Vector (1).png" alt="">
@@ -180,7 +198,10 @@
         </div>
 
         <div class="service">
-            <img src="./images/Vector (5).png" alt="">
+            <div class="service-icon">
+              <img src="./images/Vector (5).png" alt="" class="icon-bg">
+              <img src="./images/Vector (7).png" alt="" class="icon-fore">
+            </div>
             
             <div class="service-content">
                 <h4>Money Guaranteed</h4>
@@ -486,7 +507,7 @@
         Lorem ipsum dolor sit amet consectetur. Adipiscing odio in platea cursus platea.
         Aliquam ut pretium pellentesque metus risus congue.
       </p>
-      <a href="#" class="shop-btn">Shop Now</a>
+      <a href="#" class="shop-2-btn">Shop Now</a>
     </div>
 
   </div>
